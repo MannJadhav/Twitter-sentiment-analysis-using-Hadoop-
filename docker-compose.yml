@@ -1,0 +1,24 @@
+version: '3'
+services:
+  zookeeper:
+    image: zookeeper:3.7
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+
+  hbase:
+    image: harisekhon/hbase
+    container_name: hbase
+    environment:
+      - HBASE_MANAGES_ZK=false
+    ports:
+      - "16000:16000"
+      - "16010:16010"
+      - "16020:16020"
+      - "16030:16030"
+      - "9090:9090"
+      - "9095:9095"
+      - "8081:8080"
+      - "8086:8085"
+    depends_on:
+      - zookeeper
